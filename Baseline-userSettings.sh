@@ -1,6 +1,12 @@
 #!/bin/zsh
 # shellcheck shell=bash
-modified="10/09/2026"
+modified="12/09/2026"
+TEST_MODE="NO"
+for arg in "$@"; do
+  case "$arg" in
+    --test|-t) TEST_MODE="YES" ;;
+  esac
+done
 start=$(date +%s)
 ## Variables
 currentuser=$( echo "show State:/Users/ConsoleUser" | scutil | awk '/Name :/ && ! /loginwindow/ { print $3 }' )
@@ -49,8 +55,6 @@ run_cmd /usr/bin/defaults write com.apple.loginwindow LoginwindowLaunchesRelaunc
 # Disable Fast User Switching
 run_cmd /usr/bin/defaults write /Library/Preferences/.GlobalPreferences MultipleSessionEnabled -bool false
 echo "$(date) $(hostname): Login Window configured" || true
-# Set Outset preferences for excluded users
-run_cmd /usr/local/outset/outset --add-ignored-user techadmin --add-ignored-user admin --add-ignored-user Guest
 # Allow all users to manage printers
 if ! /usr/sbin/dseditgroup -o checkmember -m everyone _lpadmin > /dev/null 2>&1; then
     run_cmd /usr/sbin/dseditgroup -o edit -n /Local/Default -a everyone -t group _lpadmin
