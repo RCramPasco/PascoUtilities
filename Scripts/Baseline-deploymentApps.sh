@@ -1,6 +1,6 @@
 #!/bin/zsh
 # shellcheck shell=bash
-modified="12/09/2026"
+modified="12/10/2026"
 TEST_MODE="NO"
 for arg in "$@"; do
     case "$arg" in
@@ -8,6 +8,8 @@ for arg in "$@"; do
     esac
 done
 start=$(date +%s)
+# Logging the script output to var log for easier viewing
+logfile=/Library/Logs/Baseline-deploymentApps.log;
 ## Functions
 run_cmd() {
     if [ "$TEST_MODE" = "YES" ]; then
@@ -72,4 +74,4 @@ runtime=$((end-start))
 echo "$(date) $(hostname): Deployment apps install completed in ${runtime} seconds" || true
 echo "------------------"
 exit "$STATUS"
-}
+} | tee -a "${logfile}"
