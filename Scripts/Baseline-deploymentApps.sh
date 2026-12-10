@@ -67,8 +67,8 @@ TEMP_DIR=$(mktemp -d)
         exit 1
     fi
     STATUS=0
-    install_pkg "Installomator" "https://raw.githubusercontent.com/RCramPasco/PascoUtilities/refs/heads/main/Installomator-10.10.pkg" "JME5BW3F3R" || STATUS=1
-    install_pkg "swiftDialog" "https://raw.githubusercontent.com/RCramPasco/PascoUtilities/refs/heads/main/dialog-3.1.1-5000.pkg" "PWA5E9TQ59" || STATUS=1
+    install_pkg "Installomator" "https://raw.githubusercontent.com/RCramPasco/PascoUtilities/refs/heads/main/Packages/Installomator-10.10.pkg" "JME5BW3F3R" || STATUS=1
+    install_pkg "swiftDialog" "https://raw.githubusercontent.com/RCramPasco/PascoUtilities/refs/heads/main/Packages/dialog-3.1.1-5000.pkg" "PWA5E9TQ59" || STATUS=1
 end=$(date +%s)
 runtime=$((end-start))
 echo "$(date) $(hostname): Deployment apps install completed in ${runtime} seconds" || true
