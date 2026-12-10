@@ -1,6 +1,6 @@
 #!/bin/zsh
 # shellcheck shell=bash
-modified="12/09/2026"
+modified="12/10/2026"
 TEST_MODE="NO"
 for arg in "$@"; do
     case "$arg" in
@@ -254,7 +254,7 @@ approveLocationServices() {
     approvalDialog \
         "Location Services" \
 		"sf=map.circle.fill" \
-        "Enable Location Services for CoreLocationCLI and click Continue." || {
+        "Enable Location Services for CoreLocationCLI and Manager, then click Continue." || {
             taskFail "Location Services"
             return 1
         }
@@ -268,7 +268,7 @@ approveScreenRecording() {
     approvalDialog \
         "Screen Recording" \
 		"sf=tv.circle.fill" \
-        "Enable Screen Recording for Remote Support and Mosyle." || {
+        "Enable Screen Recording for Remote Support and Mosyle MDM Agent." || {
             taskFail "Screen Recording"
             return 1
         }
