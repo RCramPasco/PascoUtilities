@@ -16,7 +16,7 @@ Utility Packages for Pasco
 | `Scripts/Baseline-deploymentApps.sh` | `32b6fcf8d6d14f20a49921bfc3f9602151c5427797273b3330e56212bb247436` |
 | `Scripts/Baseline-finalConfiguration.sh` | `88ae3007656443dd18b8241c3374f32142a717f449965e706def6d659592536a` |
 | `Scripts/Baseline-initialSetup.sh` | `1f7de0f8040726c55bd80e71fae30b0ecf13a13242676d622b98f9a67200258e` |
-| `Scripts/Baseline-installCoreLocationCLI.sh` | `68004a757dc859a5ff25ec42632cfd12537e79d30da2facfc4dd709d57aba5d2` |
+| `Scripts/Baseline-installCoreLocationCLI.sh` | `cfb770363d965f471a8217b404eab7e2e3dd9698cdca9e4aa0fbee5a5491d5b0` |
 | `Scripts/Baseline-installSophos.sh` | `548ebbb225b7c2cede42ebef040888795e6a2f56580fdcfe24fb39badc435b4a` |
 | `Scripts/Baseline-masterSettings.sh` | `ccfb90fa9c166dbdb221c462ddae5ddf62d06f0e86b04aa3ed563fd8eb7a855f` |
 | `Scripts/Baseline-remoteService.sh` | `a467bffcd37fca55c78d8833e29ff0a9705790c31b77c9976599d45fb87dbcde` |
