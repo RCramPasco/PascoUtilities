@@ -1,0 +1,81 @@
+name: Update SHA256 Checksums
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Generate SHA256 checksums
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import subprocess
+          from pathlib import Path
+
+          start = "<!-- SHA256-START -->"
+          end = "<!-- SHA256-END -->"
+          readme = Path("README.md")
+
+          files = subprocess.check_output(
+              ["git", "ls-files", "-z"]
+          ).split(b"\0")
+
+          rows = [
+              "## SHA-256 File Checksums",
+              "",
+              "| File | SHA-256 |",
+              "|------|---------|"
+          ]
+
+          for raw in sorted(filter(None, files)):
+              path = Path(raw.decode("utf-8", "surrogateescape"))
+
+              if path == readme or not path.is_file() or path.is_symlink():
+                  continue
+
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              display = str(path).replace("|", "\\|").replace("`", "\\`")
+              rows.append(f"| `{display}` | `{digest}` |")
+
+          section = start + "\n" + "\n".join(rows) + "\n" + end
+
+          content = readme.read_text(encoding="utf-8")
+
+          if start in content and end in content:
+              before = content.split(start, 1)[0]
+              after = content.split(end, 1)[1]
+              content = before + section + after
+          else:
+              content = content.rstrip() + "\n\n" + section + "\n"
+
+          readme.write_text(content, encoding="utf-8")
+          PY
+
+      - name: Commit updated README
+        shell: bash
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "No checksum changes detected."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+          git commit -m "docs: update SHA256 checksums"
+          git push
