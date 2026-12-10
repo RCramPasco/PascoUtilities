@@ -23,7 +23,7 @@ run_cmd() {
 ## Script
 {
 echo "$(date) $(hostname): Version ${modified}" || true
-run_cmd /usr/local/Installomator/Installomator.sh valuesfromarguments name=corelocationcli type=zip downloadURL=https://raw.githubusercontent.com/RCramPasco/PascoUtilities/refs/heads/main/CoreLocationCLI.zip expectedTeamID=8Q693ZG5RN
+run_cmd /usr/local/Installomator/Installomator.sh valuesfromarguments name=corelocationcli type=zip downloadURL=https://raw.githubusercontent.com/RCramPasco/PascoUtilities/refs/heads/main/Packages/CoreLocationCLI.zip expectedTeamID=8Q693ZG5RN
 end=$(date +%s)
 runtime=$((end-start))
 echo "$(date) $(hostname): CoreLocationCLI install completed in ${runtime} seconds" || true
