@@ -7,6 +7,7 @@ Utility Packages for Pasco
 | File | SHA-256 |
 |------|---------|
 | `.github/workflows/update-checksums.yml` | `1092b5b7e480271cb40215b8723d3ed7148db87910ab6dfa9d529b630db77531` |
+| `Packages/Baseline_v3.0.pkg` | `ec9bcc7b1363638f87973c13198fa9a52f630999fbade71ce4637daafbf31dd3` |
 | `Packages/CoreLocationCLI.zip` | `c44734b82138fb1a15d54839b7a8d0c10136317977b715987404e5d7e620b3f7` |
 | `Packages/Installomator-10.10.pkg` | `d2250bb935b787ba3c0bad46858c7799c1f00b7db014d31ea07d8df573215ed2` |
 | `Packages/Support.3.0.5.pkg` | `7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6` |
