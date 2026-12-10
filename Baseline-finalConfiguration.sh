@@ -154,6 +154,7 @@ Staff Assignments will receive:
 ---
 Review your selections carefully before continuing." \
     --button1disabled \
+	--position topleft \
     --progress 6 \
 	--liststyle compact \
     --commandfile "${dialogcommandfile}" &
